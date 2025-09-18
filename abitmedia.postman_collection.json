@@ -1,0 +1,252 @@
+{
+	"info": {
+		"_postman_id": "bb6f286f-f9db-44c8-b641-0258486c814e",
+		"name": "abitmedia",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "15982376"
+	},
+	"item": [
+		{
+			"name": "Register",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\":\"vladimir@gmail.com\",\r\n    \"password\":\"password123\",\r\n    \"name\":\"Vladimir Aguacunchi\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/auth/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"auth",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\":\"marcelo@gmail.com\",\r\n    \"password\":\"password123\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/auth/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"auth",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create task",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzM4NCJ9.eyJqdGkiOiIxIiwibmFtZSI6Ik1hcmNlbG8gVHVhc2EiLCJzdWIiOiJtYXJjZWxvQGdtYWlsLmNvbSIsImlhdCI6MTc1ODE1NDM2NiwiZXhwIjoxNzU4MjQwNzY2fQ.9eIOrupg1B781MjRol4N3QyRB1nwyb9pwGdH3bYFGCrfhOKuALmhLi7LulBq9YpS",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"title\":\"Actualizar lista de pendientes\",\r\n    \"description\":\"Consolidar tareas abiertas y estimar tiempos.\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/tasks",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"tasks"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update task",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzM4NCJ9.eyJqdGkiOiIxIiwibmFtZSI6Ik1hcmNlbG8gVHVhc2EiLCJzdWIiOiJtYXJjZWxvQGdtYWlsLmNvbSIsImlhdCI6MTc1ODE1NDUxNywiZXhwIjoxNzU4MjQwOTE3fQ.Im2HZF0X5wbFwFH1ihbqFxbmkvUE3UMwdI-E214Gsqe_q-BliP7SXXmryAKmSXV3",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"title\":\"Actualizar lista de pendientes\",\r\n    \"description\":\"Consolidar tareas abiertas y estimar tiempos.\",\r\n    \"status\":\"COMPLETED\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/tasks/3",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"tasks",
+						"3"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get tasks by user logged",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzM4NCJ9.eyJqdGkiOiIxIiwibmFtZSI6Ik1hcmNlbG8gVHVhc2EiLCJzdWIiOiJtYXJjZWxvQGdtYWlsLmNvbSIsImlhdCI6MTc1ODE1NDUxNywiZXhwIjoxNzU4MjQwOTE3fQ.Im2HZF0X5wbFwFH1ihbqFxbmkvUE3UMwdI-E214Gsqe_q-BliP7SXXmryAKmSXV3",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "http://localhost:8080/tasks/user",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"tasks",
+						"user"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete task by id",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzM4NCJ9.eyJqdGkiOiIxIiwibmFtZSI6Ik1hcmNlbG8gVHVhc2EiLCJzdWIiOiJtYXJjZWxvQGdtYWlsLmNvbSIsImlhdCI6MTc1ODE1NDUxNywiZXhwIjoxNzU4MjQwOTE3fQ.Im2HZF0X5wbFwFH1ihbqFxbmkvUE3UMwdI-E214Gsqe_q-BliP7SXXmryAKmSXV3",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "http://localhost:8080/tasks/2",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"tasks",
+						"2"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get all tasks",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzM4NCJ9.eyJqdGkiOiIxIiwibmFtZSI6Ik1hcmNlbG8gVHVhc2EiLCJzdWIiOiJtYXJjZWxvQGdtYWlsLmNvbSIsImlhdCI6MTc1ODE1NDUxNywiZXhwIjoxNzU4MjQwOTE3fQ.Im2HZF0X5wbFwFH1ihbqFxbmkvUE3UMwdI-E214Gsqe_q-BliP7SXXmryAKmSXV3",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "http://localhost:8080/tasks",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"tasks"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
